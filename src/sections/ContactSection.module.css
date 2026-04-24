@@ -1,0 +1,141 @@
+.section {
+  display: grid;
+  gap: 2rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: 1rem;
+}
+
+.message,
+.linkCard {
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 620ms var(--ease-out);
+}
+
+.message {
+  display: grid;
+  gap: 1rem;
+  padding: 1.4rem;
+  border-radius: 1.7rem;
+  background: linear-gradient(145deg, rgba(16, 32, 51, 0.98), rgba(20, 58, 82, 0.96));
+  color: white;
+}
+
+.message p {
+  margin: 0;
+  line-height: 1.85;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.links {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.linkCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem;
+  border: 1px solid rgba(16, 32, 51, 0.08);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.84);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.06);
+  transition:
+    opacity 620ms var(--ease-out),
+    transform 620ms var(--ease-out),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.linkCard:hover,
+.linkCard:focus-visible {
+  border-color: rgba(15, 118, 110, 0.18);
+  box-shadow: 0 22px 42px rgba(15, 23, 42, 0.1);
+}
+
+.linkLabel,
+.linkHref,
+.linkNote {
+  margin: 0;
+}
+
+.linkLabel {
+  color: var(--text-strong);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.linkHref {
+  padding-top: 0.35rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+.linkNote {
+  flex-shrink: 0;
+  padding: 0.55rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.section[data-reveal='hidden'] .message,
+.section[data-reveal='hidden'] .linkCard {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.section[data-reveal='visible'] .message,
+.section[data-reveal='visible'] .linkCard {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.linkCard:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.linkCard:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions :global(.buttonPrimary),
+  .actions :global(.buttonSecondary) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .linkCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+

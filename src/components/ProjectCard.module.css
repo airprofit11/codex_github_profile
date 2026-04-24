@@ -1,0 +1,162 @@
+.card {
+  height: 100%;
+  border: 1px solid rgba(16, 32, 51, 0.08);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.88);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 48px rgba(15, 23, 42, 0.12);
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.thumbnailFrame {
+  padding: 1rem 1rem 0;
+}
+
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  border-radius: 1.4rem;
+}
+
+.content {
+  display: grid;
+  gap: 1.2rem;
+  padding: 1.3rem 1.3rem 1.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.period {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+
+.badge {
+  padding: 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent-strong);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.summary,
+.challenge {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+.block {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.blockLabel {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text);
+  line-height: 1.65;
+}
+
+.meta {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stack,
+.outcomes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.stack span,
+.outcomes span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.52rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.stack span {
+  background: rgba(16, 32, 51, 0.06);
+  color: var(--text-strong);
+}
+
+.outcomes span {
+  background: rgba(198, 123, 75, 0.12);
+  color: #9a4d24;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6rem;
+  padding: 0.88rem 1rem;
+  border-radius: 999px;
+  background: rgba(16, 32, 51, 0.06);
+  color: var(--text-strong);
+  font-size: 0.92rem;
+  font-weight: 800;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--accent-strong);
+  transform: translateY(-1px);
+}
+

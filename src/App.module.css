@@ -1,0 +1,49 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  padding: 1.2rem 0 4rem;
+  overflow: hidden;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.2rem;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1rem auto 0;
+}
+
+.backdropTop,
+.backdropBottom {
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.backdropTop {
+  top: -3rem;
+  left: -5rem;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  background: rgba(215, 241, 235, 0.75);
+}
+
+.backdropBottom {
+  right: -8rem;
+  bottom: -8rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: rgba(198, 123, 75, 0.16);
+}
+
+@media (max-width: 640px) {
+  .main {
+    width: min(1180px, calc(100% - 1rem));
+  }
+}
+
