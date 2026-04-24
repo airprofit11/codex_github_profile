@@ -8,7 +8,7 @@ import type {
 
 // TODO: 아래 값들을 실제 이력과 프로젝트 내용으로 교체하세요.
 export const profile: Profile = {
-  name: '양훈',
+  name: '홍길동',
   role: 'Frontend Developer',
   tagline: '제품 감각과 실행력을 함께 가져가는 프론트엔드 개발자',
   summary:
@@ -207,4 +207,3 @@ export const experience: ExperienceItem[] = [
       '랜딩 페이지, 운영 도구, 개인 프로젝트를 만들며 실제 사용자 반응을 기반으로 인터페이스를 계속 개선했습니다.',
   },
 ];
-

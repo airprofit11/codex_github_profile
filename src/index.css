@@ -4,24 +4,28 @@
 :root {
   font-family: "SUIT Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  --background: #f4ede4;
-  --background-strong: #ece0cf;
-  --surface: rgba(255, 249, 241, 0.78);
+  --background: #f3eefb;
+  --background-strong: #e8ddfb;
+  --surface: rgba(255, 250, 255, 0.8);
   --surface-strong: #ffffff;
-  --text-strong: #102033;
-  --text: #334155;
-  --muted: #6b7280;
-  --accent: #0f766e;
-  --accent-strong: #0b5c55;
-  --highlight: #c67b4b;
-  --border: rgba(16, 32, 51, 0.08);
+  --text-strong: #1a1433;
+  --text: #4c4567;
+  --muted: #7a7298;
+  --accent: #7c3aed;
+  --accent-strong: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.12);
+  --accent-soft-strong: rgba(124, 58, 237, 0.22);
+  --highlight: #e879f9;
+  --border: rgba(54, 39, 112, 0.1);
   --radius-xl: 2rem;
-  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 28px 70px rgba(76, 29, 149, 0.12);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   color: var(--text);
   background:
-    radial-gradient(circle at top, rgba(215, 241, 235, 0.56), transparent 28%),
-    linear-gradient(180deg, #f7f1e8 0%, var(--background) 100%);
+    radial-gradient(circle at top left, rgba(196, 181, 253, 0.58), transparent 32%),
+    radial-gradient(circle at 82% 18%, rgba(232, 121, 249, 0.24), transparent 20%),
+    radial-gradient(circle at 55% 100%, rgba(45, 212, 191, 0.14), transparent 24%),
+    linear-gradient(180deg, #fbf8ff 0%, var(--background) 100%);
 }
 
 html {
@@ -42,7 +46,7 @@ body {
 }
 
 ::selection {
-  background: rgba(15, 118, 110, 0.18);
+  background: rgba(124, 58, 237, 0.22);
 }
 
 img {
@@ -79,7 +83,7 @@ section[id] {
   padding: clamp(1.4rem, 3vw, 2.3rem);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: var(--surface);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), var(--surface));
   box-shadow: var(--shadow-lg);
   backdrop-filter: blur(18px);
   overflow: hidden;
@@ -91,7 +95,18 @@ section[id] {
   inset: 0 auto auto 0;
   width: 9rem;
   height: 9rem;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.08), transparent 65%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.14), transparent 65%);
+  pointer-events: none;
+}
+
+.surfaceSection::after {
+  content: '';
+  position: absolute;
+  right: -2rem;
+  bottom: -2rem;
+  width: 10rem;
+  height: 10rem;
+  background: radial-gradient(circle, rgba(232, 121, 249, 0.14), transparent 70%);
   pointer-events: none;
 }
 
@@ -115,19 +130,19 @@ section[id] {
 }
 
 .buttonPrimary {
-  background: linear-gradient(135deg, var(--accent) 0%, #143a52 100%);
+  background: linear-gradient(135deg, var(--accent) 0%, #4c1d95 56%, #db2777 100%);
   color: white;
-  box-shadow: 0 18px 32px rgba(15, 118, 110, 0.24);
+  box-shadow: 0 18px 32px rgba(124, 58, 237, 0.26);
 }
 
 .buttonPrimary:hover,
 .buttonPrimary:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 24px 36px rgba(15, 118, 110, 0.26);
+  box-shadow: 0 24px 40px rgba(124, 58, 237, 0.28);
 }
 
 .buttonSecondary {
-  border: 1px solid rgba(16, 32, 51, 0.1);
+  border: 1px solid var(--accent-soft-strong);
   background: rgba(255, 255, 255, 0.72);
   color: var(--text-strong);
 }
@@ -135,13 +150,13 @@ section[id] {
 .buttonSecondary:hover,
 .buttonSecondary:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(15, 118, 110, 0.18);
+  border-color: rgba(124, 58, 237, 0.28);
   color: var(--accent-strong);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(15, 118, 110, 0.25);
+  outline: 3px solid rgba(124, 58, 237, 0.24);
   outline-offset: 3px;
 }
 

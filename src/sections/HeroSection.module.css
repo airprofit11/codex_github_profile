@@ -1,4 +1,6 @@
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
   gap: clamp(1.4rem, 3vw, 2rem);
@@ -6,11 +8,41 @@
   padding: clamp(2rem, 4vw, 3.25rem);
   border-radius: 2.2rem;
   background:
-    radial-gradient(circle at top left, rgba(215, 241, 235, 0.95), transparent 34%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 249, 241, 0.92));
-  border: 1px solid rgba(16, 32, 51, 0.08);
-  box-shadow: 0 32px 64px rgba(15, 23, 42, 0.08);
+    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.16), transparent 30%),
+    radial-gradient(circle at 84% 12%, rgba(232, 121, 249, 0.16), transparent 22%),
+    radial-gradient(circle at 85% 84%, rgba(45, 212, 191, 0.14), transparent 24%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(247, 243, 255, 0.94));
+  border: 1px solid var(--accent-soft-strong);
+  box-shadow: 0 32px 64px rgba(76, 29, 149, 0.12);
   overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::before {
+  top: -4rem;
+  right: -2rem;
+  width: 16rem;
+  height: 16rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.16), transparent 70%);
+  filter: blur(8px);
+}
+
+.hero::after {
+  left: 48%;
+  bottom: -5rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 38% 62% 65% 35% / 40% 34% 66% 60%;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(236, 72, 153, 0.12));
+  transform: rotate(18deg);
 }
 
 .copy,
@@ -93,7 +125,8 @@
   align-items: center;
   padding: 0.7rem 0.92rem;
   border-radius: 999px;
-  background: rgba(16, 32, 51, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  background: rgba(124, 58, 237, 0.08);
   color: var(--text-strong);
   font-family: var(--font-mono);
   font-size: 0.82rem;
@@ -113,7 +146,8 @@
   gap: 1.25rem;
   padding: 1.35rem;
   border-radius: 1.8rem;
-  background: rgba(16, 32, 51, 0.96);
+  border: 1px solid rgba(196, 181, 253, 0.14);
+  background: linear-gradient(160deg, rgba(26, 20, 51, 0.98), rgba(76, 29, 149, 0.92));
   color: white;
   animation: fadeUp 820ms 120ms var(--ease-out) both;
 }
@@ -148,8 +182,9 @@
   gap: 0.35rem;
   padding: 1rem;
   border-radius: 1.3rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
 }
 
 .metricLabel,
@@ -220,4 +255,3 @@
     justify-content: center;
   }
 }
-
